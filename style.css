@@ -1,0 +1,1861 @@
+﻿:root{font-family:Tahoma,Arial,sans-serif;color:#202c40;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}
+button{border:0;border-radius:9px;padding:11px 16px;background:#1769d2;color:white;cursor:pointer}
+button:hover{filter:brightness(.94)}.secondary{background:#e9eef7;color:#26364d}
+.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#102c55,#1769d2)}
+.login-card{width:390px;background:white;padding:38px;border-radius:22px;box-shadow:0 20px 70px #071a3940;text-align:center}
+.logo{font-size:32px;font-weight:bold;color:#143963}.logo b,.brand b{color:#2584ed}
+.login-card h2{margin:25px 0 8px}.login-card p{color:#8390a5;margin-bottom:25px}
+input,select{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:9px;background:white;margin:7px 0;outline:none}
+input:focus,select:focus{border-color:#3988e8}.login-card button{width:100%;margin-top:10px}
+#loginMsg{margin-top:12px;color:#c0392b;font-size:13px}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:270px;background:#102b50;color:white;padding:22px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{font-size:27px;font-weight:bold;padding:5px 12px 24px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#9db4d0;margin-top:5px}
+.company-box{background:#1b3b63;padding:13px;border-radius:12px}.company-box label{font-size:12px;color:#bdcce0}
+.company-box select{margin:8px 0;background:#fff}.company-box button{width:100%;background:#347fd2}
+.nav-title{font-size:11px;color:#8fa9c9;margin:25px 12px 9px}
+nav{display:grid;gap:5px}nav button{text-align:right;background:transparent;color:#d7e2f0;padding:13px}
+nav button.active,nav button:hover{background:#1d4b7d;color:white}
+.logout{margin-top:auto;background:#9f3445}
+.main{flex:1;min-width:0}header{height:82px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 32px;box-shadow:0 2px 12px #1a34500a}
+header small{display:block;color:#8794a7;margin-top:5px}.user{display:flex;align-items:center;gap:12px;color:#63738a;font-size:13px}
+.avatar{background:#e7f1ff;color:#1769d2;padding:12px;border-radius:50%;font-weight:bold}
+#content{padding:28px;overflow:auto}.page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.page-head h2{margin:0}.muted{color:#8592a5}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat,.panel{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 18px #203e6008}
+.stat small{color:#8794a7}.stat strong{display:block;font-size:27px;margin-top:14px;color:#183b65}
+.panel{margin-top:18px}.panel h3{margin-top:0}
+table{width:100%;border-collapse:collapse;background:white}th,td{padding:13px;text-align:right;border-bottom:1px solid #edf0f5;font-size:13px}
+th{background:#f7f9fc;color:#60718a}td button{padding:7px 10px;font-size:12px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}.toolbar input{max-width:330px;margin:0}
+.modal{position:fixed;inset:0;background:#091b35a8;display:grid;place-items:center;padding:20px}
+.modal-card{background:white;border-radius:18px;padding:25px;width:min(520px,95vw);max-height:85vh;overflow:auto}
+.modal-card h3{margin-top:0}.actions{display:flex;gap:10px;margin-top:18px}
+#toast{position:fixed;bottom:20px;left:20px;background:#15385f;color:white;padding:13px 20px;border-radius:10px;display:none;z-index:5}
+@media(max-width:950px){.sidebar{width:220px}.cards{grid-template-columns:repeat(2,1fr)}}
+
+/* OPS360 - إصلاح ظهور أزرار تسجيل الدخول */
+#loginBtn,
+#signupBtn {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 46px !important;
+    padding: 12px 24px !important;
+    margin: 8px 5px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #1769e0 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+}
+
+#signupBtn {
+    background: #172b4d !important;
+}
+
+#loginBtn:hover,
+#signupBtn:hover {
+    filter: brightness(1.12);
+}
+
+#loginBtn:disabled,
+#signupBtn:disabled {
+    opacity: 0.7 !important;
+    cursor: not-allowed !important;
+}
+
+/* OPS 360 - إصلاح وضوح أزرار تسجيل الدخول */
+#loginBtn,
+#signupBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #ffffff !important;
+    background: #1769d2 !important;
+    border: 1px solid #1769d2 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    min-height: 44px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
+}
+
+#signupBtn {
+    background: #142b49 !important;
+    border-color: #142b49 !important;
+}
+
+#loginBtn *,
+#signupBtn * {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* OPS 360 Professional ERP */
+.ops-card{direction:rtl}
+.ops-table button{white-space:nowrap}
+.ops-head h2{color:#173b64}
+.ops-primary{background:#1769d2!important;color:#fff!important}
+#opsDocumentForm,#opsVoucherForm,#opsAccountForm{direction:rtl}
+
+/* OPS 360 live item search */
+.ops-item-search{position:relative;margin:15px 0 18px;padding:15px;background:#f5f8fc;border:1px solid #e1e9f3;border-radius:12px}
+.ops-item-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-height:260px;overflow:auto}
+.ops-item-result{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;background:white!important;color:#26364d!important;border:1px solid #e0e8f2!important;padding:12px!important}
+.ops-item-result:hover{border-color:#1769d2!important;background:#edf5ff!important}
+.ops-item-result span{display:flex;flex-direction:column;gap:5px}
+.ops-item-result small{color:#718096;font-size:11px}
+.ops-item-result strong{color:#1769d2;white-space:nowrap}
+@media(max-width:650px){.ops-item-results{grid-template-columns:1fr}}
+
+/* OPS360-COMPACT-INVOICE-ROWS-1 */
+#opsDocumentForm #opsDocEditor {
+  padding: 12px !important;
+  max-height: 96vh !important;
+}
+
+#opsDocumentForm #opsDocEditor > .ops-head {
+  padding-bottom: 7px !important;
+  margin-bottom: 9px !important;
+}
+
+#opsDocumentForm #opsDocEditor h2 {
+  font-size: 17px !important;
+  margin: 0 0 3px !important;
+}
+
+#opsDocumentForm #opsDocEditor p {
+  margin: 3px 0 !important;
+  font-size: 11px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-grid {
+  gap: 7px 10px !important;
+  margin-bottom: 8px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-field label {
+  display: block !important;
+  font-size: 11px !important;
+  margin-bottom: 3px !important;
+}
+
+#opsDocumentForm #opsDocEditor input,
+#opsDocumentForm #opsDocEditor select,
+#opsDocumentForm #opsDocEditor textarea {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 3px 7px !important;
+  font-size: 11px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-item-search {
+  margin: 7px 0 !important;
+  padding: 7px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-scroll {
+  margin: 7px 0 !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-table {
+  font-size: 10px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-table th,
+#opsDocumentForm #opsDocEditor .ops-table td {
+  padding: 3px 5px !important;
+  line-height: 1.15 !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-table input,
+#opsDocumentForm #opsDocEditor .ops-table select {
+  min-height: 25px !important;
+  height: 25px !important;
+  padding: 2px 4px !important;
+  font-size: 10px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-actions {
+  gap: 6px !important;
+  margin-top: 6px !important;
+}
+
+#opsDocumentForm #opsDocEditor button {
+  min-height: 29px !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-total {
+  gap: 6px !important;
+  padding: 8px !important;
+  margin-top: 8px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-total small {
+  font-size: 10px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-total strong {
+  font-size: 13px !important;
+}
+
+
+/*
+/* OPS360-COMPACT-INVOICE-FIELDS-2 */
+#opsDocEditor .ops-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 7px 10px !important;
+    align-items: end !important;
+    margin: 8px 0 !important;
+}
+
+#opsDocEditor .ops-grid .ops-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+#opsDocEditor .ops-grid label {
+    font-size: 11px !important;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+}
+
+#opsDocEditor .ops-grid input,
+#opsDocEditor .ops-grid select,
+#opsDocEditor .ops-grid textarea {
+    height: 29px !important;
+    min-height: 29px !important;
+    padding: 3px 7px !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+}
+
+#opsDocEditor .ops-grid .ops-field > * {
+    max-width: 100%;
+}
+
+@media (max-width: 850px) {
+    #opsDocEditor .ops-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #opsDocEditor .ops-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* OPS360-COMPACT-DOCUMENT-DETAILS-1 */
+#opsDocEditor h3 {
+    margin: 5px 0 !important;
+    line-height: 1.3 !important;
+}
+
+#opsDocEditor .ops-scroll {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+}
+
+#opsDocEditor .ops-table {
+    border-spacing: 0 !important;
+    border-collapse: collapse !important;
+}
+
+#opsDocEditor .ops-table th,
+#opsDocEditor .ops-table td {
+    padding: 3px 5px !important;
+    line-height: 1.2 !important;
+}
+
+#opsDocEditor .ops-table input,
+#opsDocEditor .ops-table select {
+    height: 25px !important;
+    min-height: 25px !important;
+    padding: 2px 5px !important;
+    font-size: 11px !important;
+}
+
+#opsDocEditor .ops-line {
+    height: 29px !important;
+}
+
+#opsDocEditor .ops-head {
+    margin-bottom: 5px !important;
+    padding-bottom: 5px !important;
+}
+
+#opsDocEditor .ops-grid {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+    row-gap: 5px !important;
+}
+
+#opsDocEditor .ops-grid .ops-field {
+    gap: 2px !important;
+}
+
+/* OPS360-FINAL-INVOICE-COMPACT-3 */
+#opsDocumentForm #opsDocEditor .ops-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 5px 8px !important;
+    margin: 4px 0 !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-field label {
+    margin-bottom: 1px !important;
+    font-size: 10px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-grid input,
+#opsDocumentForm #opsDocEditor .ops-grid select {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 2px 5px !important;
+}
+
+#opsDocumentForm #opsDocEditor h3 {
+    margin: 5px 0 !important;
+    font-size: 13px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-item-search {
+    margin: 4px 0 !important;
+    padding: 4px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-scroll {
+    margin: 3px 0 !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-table th,
+#opsDocumentForm #opsDocEditor .ops-table td {
+    padding: 2px 4px !important;
+    line-height: 1.05 !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-table input,
+#opsDocumentForm #opsDocEditor .ops-table select {
+    height: 23px !important;
+    min-height: 23px !important;
+    padding: 1px 4px !important;
+    font-size: 10px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-actions {
+    margin-top: 4px !important;
+    gap: 4px !important;
+}
+
+#opsDocumentForm #opsDocEditor .ops-total {
+    padding: 5px !important;
+    margin-top: 5px !important;
+    gap: 5px !important;
+}
+
+/* OPS360-VOUCHER-MODAL-V1 */
+/* نافذة سندات القبض والصرف بنفس أسلوب نافذة الفواتير */
+#opsVoucherForm:not(:empty) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 22px !important;
+    background: rgba(10, 20, 38, .68) !important;
+    overflow-y: auto !important;
+    direction: rtl !important;
+}
+
+#opsVoucherForm .ops-card {
+    width: min(950px, 96vw) !important;
+    max-width: 950px !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    margin: auto !important;
+    padding: 22px !important;
+    background: #fff !important;
+    border-radius: 14px !important;
+    box-shadow: 0 20px 65px rgba(0,0,0,.28) !important;
+    direction: rtl !important;
+}
+
+#opsVoucherForm .ops-head {
+    position: sticky;
+    top: -22px;
+    z-index: 2;
+    background: #fff;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+#opsVoucherForm .ops-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#opsVoucherForm .ops-field input,
+#opsVoucherForm .ops-field select,
+#opsVoucherForm .ops-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#opsVoucherForm .ops-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 650px) {
+    #opsVoucherForm:not(:empty) {
+        padding: 8px !important;
+    }
+    #opsVoucherForm .ops-card {
+        width: 100% !important;
+        max-height: 96vh !important;
+        padding: 14px !important;
+    }
+    #opsVoucherForm .ops-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* طباعة السند بدون خلفية النافذة */
+@media print {
+    body:has(#opsPrintArea) * {
+        visibility: hidden !important;
+    }
+    body:has(#opsPrintArea) #opsPrintArea,
+    body:has(#opsPrintArea) #opsPrintArea * {
+        visibility: visible !important;
+    }
+    body:has(#opsPrintArea) #opsPrintArea {
+        position: absolute !important;
+        inset: 0 auto auto 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    body:has(#opsPrintArea) .ops-no-print {
+        display: none !important;
+    }
+}
+/* OPS360-ACCOUNTING-REPORTS-V1 */
+.ops-accounting-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ops-accounting-filters .ops-field {
+    flex: 1 1 175px;
+    min-width: 150px;
+}
+
+.ops-accounting-filters input,
+.ops-accounting-filters select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ops-report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 20px;
+}
+
+.ops-report-stats .stat {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e6edf5;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.ops-report-stats .stat small {
+    display: block;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.ops-report-stats .stat strong {
+    display: block;
+    color: #173b64;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.ops-accounting-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+    background: rgba(10, 20, 38, .65);
+    direction: rtl;
+}
+
+.ops-accounting-dialog {
+    width: min(950px, 96vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 22px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 20px 65px rgba(0,0,0,.25);
+}
+
+.ops-accounting-dialog .ops-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (max-width: 750px) {
+    .ops-report-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ops-accounting-filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ops-accounting-filters .ops-field {
+        min-width: 0;
+    }
+}
+
+@media print {
+    .sidebar,
+    header,
+    .ops-accounting-filters,
+    .ops-actions,
+    button {
+        display: none !important;
+    }
+
+    .main {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .ops-card {
+        box-shadow: none !important;
+        border: 0 !important;
+    }
+}
+
+/* ================= OPS360-COMPACT-NO-SCROLL-V1 ================= */
+
+/* ضبط المساحة العامة */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden !important;
+}
+
+.main {
+    min-width: 0 !important;
+}
+
+#content {
+    min-width: 0 !important;
+    padding-top: 8px !important;
+}
+
+/* تقليل ارتفاع القائمة الجانبية */
+.sidebar {
+    gap: 5px !important;
+}
+
+.sidebar nav {
+    gap: 3px !important;
+}
+
+.sidebar nav button {
+    min-height: 33px !important;
+    height: auto !important;
+    padding: 6px 10px !important;
+    margin: 0 0 3px !important;
+    line-height: 1.2 !important;
+    font-size: 12px !important;
+}
+
+.company-box {
+    padding: 9px !important;
+    margin-bottom: 7px !important;
+}
+
+.nav-title {
+    margin: 7px 0 4px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+}
+
+/* ضغط المسافات بين عناصر الشاشة */
+.page-head {
+    margin-bottom: 9px !important;
+    padding-bottom: 5px !important;
+}
+
+.ops-card,
+.panel {
+    padding: 12px !important;
+    margin-bottom: 9px !important;
+    border-radius: 10px !important;
+}
+
+.ops-head {
+    margin-bottom: 7px !important;
+    padding-bottom: 6px !important;
+    gap: 7px !important;
+}
+
+.ops-grid {
+    gap: 8px !important;
+    row-gap: 7px !important;
+}
+
+.ops-field {
+    margin-bottom: 0 !important;
+    gap: 3px !important;
+}
+
+.ops-field label,
+.ops-card label {
+    display: block;
+    margin-bottom: 3px !important;
+    line-height: 1.2 !important;
+    font-size: 11px !important;
+}
+
+.ops-field input,
+.ops-field select,
+.ops-field textarea,
+.ops-card input,
+.ops-card select,
+.ops-card textarea {
+    min-height: 31px !important;
+    height: 31px;
+    padding: 5px 8px !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+}
+
+.ops-field textarea,
+.ops-card textarea {
+    height: 50px !important;
+    min-height: 50px !important;
+    resize: vertical;
+}
+
+.ops-actions {
+    gap: 6px !important;
+    margin-top: 9px !important;
+}
+
+.ops-actions button,
+.ops-card button {
+    min-height: 30px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+}
+
+.toolbar {
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+    padding: 7px !important;
+}
+
+.cards {
+    gap: 8px !important;
+}
+
+.stat {
+    padding: 10px !important;
+}
+
+.stat small {
+    margin-bottom: 4px !important;
+    font-size: 10px !important;
+}
+
+.stat strong {
+    font-size: 15px !important;
+}
+
+/* تقليل ارتفاع الجداول */
+.ops-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+}
+
+#content table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+
+#content table th,
+#content table td {
+    padding: 5px 5px !important;
+    line-height: 1.2 !important;
+    font-size: 10.5px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    vertical-align: middle !important;
+}
+
+#content table th {
+    font-weight: 700 !important;
+}
+
+/* ضغط مؤشرات التقارير */
+.ops-report-stats {
+    gap: 7px !important;
+    margin: 8px 0 10px !important;
+}
+
+.ops-report-stats .stat {
+    padding: 9px !important;
+}
+
+.ops-accounting-filters {
+    gap: 7px !important;
+    margin-bottom: 9px !important;
+}
+
+.ops-accounting-filters .ops-field {
+    min-width: 120px !important;
+}
+
+/* ترقيم الصفحات بدلاً من تمرير الجداول */
+.ops-compact-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 8px 0 3px;
+    padding: 5px;
+    direction: rtl;
+    font-size: 11px;
+}
+
+.ops-compact-pagination button {
+    min-height: 27px !important;
+    padding: 4px 12px !important;
+    font-size: 11px !important;
+}
+
+.ops-compact-pagination button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.ops-compact-pagination span {
+    color: #52647a;
+    font-size: 11px;
+}
+
+/* تقليل المسافات على الشاشات الصغيرة */
+@media (max-width: 750px) {
+    .ops-grid {
+        gap: 6px !important;
+    }
+
+    .ops-card,
+    .panel {
+        padding: 9px !important;
+    }
+
+    #content table th,
+    #content table td {
+        padding: 4px 3px !important;
+        font-size: 9.5px !important;
+    }
+}
+
+/* ================= END OPS360-COMPACT-NO-SCROLL-V1 ================= */
+
+
+/* ================= OPS360-FIXED-SIDEBAR-HEADER-V1 ================= */
+
+/* تثبيت مساحة البرنامج بالكامل */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+}
+
+#app.layout {
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+}
+
+/* القائمة الجانبية ثابتة */
+#app .sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    align-self: stretch !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    flex-shrink: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+/* مساحة العمل الرئيسية */
+#app .main {
+    display: flex !important;
+    flex: 1 1 0% !important;
+    flex-direction: column !important;
+    width: 0;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* تثبيت الشريط العلوي */
+#app .main > header {
+    position: relative !important;
+    top: auto !important;
+    z-index: 100 !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 55px;
+    background: #fff !important;
+    box-sizing: border-box !important;
+}
+
+/* التمرير يكون داخل محتوى الشاشة فقط */
+#app #content {
+    position: relative;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    box-sizing: border-box !important;
+}
+
+/* منع العناصر الداخلية من توسيع مساحة البرنامج */
+#app #content > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* شريط التمرير داخل مساحة المحتوى */
+#app #content::-webkit-scrollbar,
+#app .sidebar::-webkit-scrollbar {
+    width: 7px;
+}
+
+#app #content::-webkit-scrollbar-thumb,
+#app .sidebar::-webkit-scrollbar-thumb {
+    background: #c4ceda;
+    border-radius: 10px;
+}
+
+#app #content::-webkit-scrollbar-track,
+#app .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ================= END OPS360-FIXED-SIDEBAR-HEADER-V1 ================= */
+
+
+/* ================= OPS360-FINANCIAL-DASHBOARD-EXPORT-V1 ================= */
+
+.ops-financial-dashboard {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ops-financial-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 13px;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #102d50, #1769a8);
+    color: #fff;
+}
+
+.ops-financial-heading h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: #fff;
+}
+
+.ops-financial-heading p {
+    margin: 0;
+    font-size: 11px;
+    opacity: .82;
+}
+
+.ops-finance-status {
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    background: #e8eef5;
+    color: #344b63;
+}
+
+.ops-finance-status.good {
+    background: #d9f4e5;
+    color: #17623a;
+}
+
+.ops-finance-status.warning {
+    background: #fff0d8;
+    color: #835000;
+}
+
+.ops-finance-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ops-finance-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e5ebf2;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(20,40,70,.035);
+}
+
+.ops-finance-card small {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.ops-finance-card strong {
+    display: block;
+    font-size: 18px;
+    line-height: 1.3;
+    color: #173b64;
+    overflow-wrap: anywhere;
+}
+
+.ops-finance-card span {
+    display: block;
+    margin-top: 4px;
+    color: #8a96a5;
+    font-size: 10px;
+}
+
+.ops-finance-card.asset { border-top: 3px solid #2876c8; }
+.ops-finance-card.liability { border-top: 3px solid #d18a2c; }
+.ops-finance-card.equity { border-top: 3px solid #398b70; }
+.ops-finance-card.profit { border-top: 3px solid #7059b7; }
+.ops-finance-card.cash { border-top: 3px solid #179aab; }
+.ops-finance-card.entries { border-top: 3px solid #718096; }
+
+.ops-financial-shortcuts {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.ops-financial-shortcuts button {
+    flex: 1 1 125px;
+    min-height: 34px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #eef4fb;
+    color: #17436e;
+    border: 1px solid #dce7f2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ops-financial-shortcuts button:hover {
+    background: #dfeeff;
+    border-color: #b7d3f0;
+}
+
+.ops-export-button {
+    margin-inline-start: auto;
+    min-height: 30px !important;
+    padding: 5px 12px !important;
+    font-size: 11px !important;
+}
+
+@media (max-width: 700px) {
+    .ops-finance-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ops-finance-card {
+        padding: 9px;
+    }
+
+    .ops-finance-card strong {
+        font-size: 15px;
+    }
+}
+
+/* ================= END OPS360-FINANCIAL-DASHBOARD-EXPORT-V1 ================= */
+
+
+/* ================= OPS360-MANUAL-JOURNAL-POPUP-V3 ================= */
+
+/* إزالة كارت أحدث القيود من الصفحة الرئيسية */
+#opsFinancialDashboard .ops-card:has(#opsDashRecent) {
+    display: none !important;
+}
+
+/* نافذة القيد اليدوي */
+.ops-manual-journal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(10, 20, 38, .68);
+    direction: rtl;
+}
+
+.ops-manual-journal-dialog {
+    width: min(1120px, 98vw);
+    max-height: 94vh;
+    overflow-y: auto;
+    padding: 16px !important;
+    margin: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 20px 65px rgba(0,0,0,.28);
+}
+
+.ops-manual-journal-header {
+    display: grid;
+    grid-template-columns: .7fr 2fr;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.ops-manual-lines-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0;
+}
+
+.ops-manual-journal-columns,
+.ops-manual-journal-line {
+    display: grid;
+    grid-template-columns: minmax(170px,1.5fr)
+                           minmax(120px,1fr)
+                           minmax(120px,1.2fr)
+                           minmax(85px,.65fr)
+                           minmax(85px,.65fr)
+                           42px;
+    align-items: end;
+    gap: 7px;
+}
+
+.ops-manual-journal-columns {
+    padding: 7px;
+    background: #edf3f9;
+    color: #435a73;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ops-manual-journal-line {
+    padding: 7px;
+    margin-bottom: 5px;
+    border: 1px solid #e4ebf2;
+    border-radius: 8px;
+}
+
+.ops-manual-journal-line input,
+.ops-manual-journal-line select {
+    width: 100%;
+    min-width: 0;
+    height: 31px;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    font-size: 11px;
+}
+
+.ops-manual-journal-totals {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f3f6fa;
+    border-radius: 9px;
+}
+
+.ops-manual-journal-totals small {
+    display: block;
+    color: #718096;
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.ops-manual-balanced { color: #18834c; }
+.ops-manual-unbalanced { color: #bd3a42; }
+
+.ops-manual-journal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+@media(max-width:850px) {
+    .ops-manual-journal-columns { display:none; }
+
+    .ops-manual-journal-line {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ops-manual-journal-header {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:500px) {
+    .ops-manual-journal-overlay { padding:5px; }
+
+    .ops-manual-journal-dialog {
+        width:100%;
+        max-height:97vh;
+        padding:10px !important;
+    }
+
+    .ops-manual-journal-totals {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+/* ================= END OPS360-MANUAL-JOURNAL-POPUP-V3 ================= */
+
+
+/* ================= OPS360-ALL-POPUPS-TOP-CENTER-V1 ================= */
+
+/* توحيد مكان جميع النوافذ المنبثقة */
+#opsDocumentForm:not(:empty),
+#opsVoucherForm:not(:empty),
+#opsAccountForm:not(:empty),
+#modal:not(.hidden),
+.ops-accounting-overlay,
+.ops-manual-journal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 22px 12px 18px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 100200 !important;
+    overscroll-behavior: contain;
+}
+
+/* جعل محتوى النافذة في أعلى المنتصف */
+#opsDocumentForm #opsDocEditor,
+#opsDocumentForm .ops-card,
+#opsVoucherForm .ops-card,
+#opsAccountForm .ops-card,
+#modal .modal-card,
+.ops-accounting-dialog,
+.ops-manual-journal-dialog {
+    position: relative !important;
+    margin: 0 auto 18px !important;
+    flex: 0 1 auto !important;
+    max-height: calc(100vh - 44px) !important;
+    max-height: calc(100dvh - 44px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    align-self: flex-start !important;
+}
+
+/* تثبيت اتجاه النوافذ */
+#opsDocumentForm:not(:empty),
+#opsVoucherForm:not(:empty),
+#opsAccountForm:not(:empty),
+#modal:not(.hidden),
+.ops-accounting-overlay,
+.ops-manual-journal-overlay {
+    direction: rtl !important;
+}
+
+/* النوافذ الصغيرة */
+@media(max-width:650px) {
+    #opsDocumentForm:not(:empty),
+    #opsVoucherForm:not(:empty),
+    #opsAccountForm:not(:empty),
+    #modal:not(.hidden),
+    .ops-accounting-overlay,
+    .ops-manual-journal-overlay {
+        padding: 10px 7px !important;
+    }
+
+    #opsDocumentForm #opsDocEditor,
+    #opsDocumentForm .ops-card,
+    #opsVoucherForm .ops-card,
+    #opsAccountForm .ops-card,
+    #modal .modal-card,
+    .ops-accounting-dialog,
+    .ops-manual-journal-dialog {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: calc(100dvh - 20px) !important;
+        margin: 0 auto 10px !important;
+    }
+}
+
+/* ================= END OPS360-ALL-POPUPS-TOP-CENTER-V1 ================= */
+
+
+/* ================= OPS360-WAREHOUSE-TRANSFER-V2 ================= */
+#opsTransferModalV2{position:relative;z-index:10080}
+.ops-transfer-overlay-v2{
+ position:fixed;inset:0;z-index:10080;background:rgba(10,25,45,.52);
+ display:flex;justify-content:center;align-items:flex-start;
+ padding:30px 15px;overflow:auto
+}
+.ops-transfer-window-v2{
+ width:min(900px,100%);background:#fff;border-radius:16px;
+ padding:22px;box-shadow:0 20px 70px #0003;
+ max-height:calc(100vh - 60px);overflow:auto
+}
+.ops-transfer-title-v2{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:16px
+}
+.ops-transfer-title-v2 h2,.ops-transfer-title-v2 h3{margin:0;color:#18385c}
+.ops-transfer-title-v2 p{margin:5px 0 0;color:#718096;font-size:12px}
+.ops-transfer-grid-v2{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:22px
+}
+.ops-transfer-grid-v2 label{
+ display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:bold;color:#53657d
+}
+.ops-transfer-grid-v2 input,.ops-transfer-grid-v2 select{
+ width:100%;min-height:40px;margin:0
+}
+.ops-transfer-scroll-v2{overflow:auto;border:1px solid #e7edf5;border-radius:10px}
+.ops-transfer-scroll-v2 table{width:100%;min-width:570px;border-collapse:collapse}
+.ops-transfer-scroll-v2 th,.ops-transfer-scroll-v2 td{
+ padding:10px;text-align:right;border-bottom:1px solid #e7edf5
+}
+.ops-transfer-scroll-v2 th{background:#f1f5fa;color:#334c6b}
+.ops-transfer-scroll-v2 input,.ops-transfer-scroll-v2 select{width:100%;min-width:90px;margin:0}
+.ops-transfer-available-v2{font-weight:bold;color:#1769d2}
+.ops-transfer-footer-v2{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-top:18px
+}
+.ops-transfer-footer-v2>div{display:flex;gap:8px}
+@media(max-width:600px){
+ .ops-transfer-grid-v2{grid-template-columns:1fr}
+ .ops-transfer-window-v2{padding:14px}
+ .ops-transfer-overlay-v2{padding:12px}
+ .ops-transfer-footer-v2{align-items:flex-start;flex-direction:column}
+}
+/* ================= END OPS360-WAREHOUSE-TRANSFER-V2 ================= */
+
+
+/* ================= OPS360-TRANSFER-HISTORY-V1 ================= */
+.ops-transfer-history-overlay-v1{
+ position:fixed;inset:0;z-index:10090;background:rgba(10,25,45,.55);
+ display:flex;justify-content:center;align-items:flex-start;
+ padding:25px 12px;overflow:auto
+}
+.ops-transfer-history-window-v1{
+ width:min(1250px,100%);background:#fff;border-radius:15px;
+ padding:20px;box-shadow:0 20px 70px #0003;
+ max-height:calc(100vh - 50px);overflow:auto
+}
+.ops-transfer-history-head-v1,.ops-transfer-detail-head-v1{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px
+}
+.ops-transfer-history-head-v1 h2,.ops-transfer-detail-head-v1 h3{
+ margin:0;color:#18385c
+}
+.ops-transfer-history-head-v1 p,.ops-transfer-detail-head-v1 p{
+ margin:5px 0;color:#718096;font-size:12px
+}
+.ops-transfer-history-body-v1{
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px
+}
+.ops-transfer-history-table-v1{
+ overflow:auto;border:1px solid #e7edf5;border-radius:10px
+}
+.ops-transfer-history-table-v1 table{
+ width:100%;border-collapse:collapse;min-width:550px
+}
+.ops-transfer-history-table-v1 th,.ops-transfer-history-table-v1 td{
+ padding:10px;text-align:right;border-bottom:1px solid #e7edf5;white-space:nowrap
+}
+.ops-transfer-history-table-v1 th{background:#f1f5fa;color:#334c6b}
+.ops-transfer-detail-btn-v1,.ops-transfer-status-v1{
+ border-radius:7px;padding:6px 10px;background:#edf4ff;color:#245b9d
+}
+.ops-transfer-history-details-v1{
+ border:1px solid #e7edf5;border-radius:10px;padding:14px;min-width:0
+}
+.ops-transfer-detail-meta-v1{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0
+}
+.ops-transfer-detail-meta-v1>div{
+ background:#f5f8fc;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:5px
+}
+.ops-transfer-detail-meta-v1 small{color:#718096}
+.ops-transfer-detail-meta-v1 strong{color:#263e5d}
+.ops-transfer-detail-total-v1{
+ display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+ padding:12px 0;font-weight:bold;color:#18385c
+}
+.ops-transfer-detail-notes-v1{padding:10px;background:#f7f9fc;border-radius:8px}
+.ops-transfer-signatures-v1{
+ display:flex;justify-content:space-around;gap:12px;margin-top:45px;
+ padding-top:15px;border-top:1px dashed #aab7c8;color:#53657d;font-size:12px
+}
+.ops-transfer-empty-v1{padding:25px;text-align:center;color:#718096}
+@media(max-width:850px){
+ .ops-transfer-history-body-v1{grid-template-columns:1fr}
+}
+@media print{
+ body *{visibility:hidden!important}
+ #opsTransferHistoryV1,#opsTransferHistoryV1 *{visibility:visible!important}
+ #opsTransferHistoryV1{position:absolute!important;inset:0!important;background:white!important;padding:0!important}
+ .ops-transfer-history-overlay-v1{position:absolute!important;inset:0!important;background:white!important;padding:0!important;overflow:visible!important}
+ .ops-transfer-history-window-v1{width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;padding:8px!important}
+ #opsTransferHistoryCloseV1,#opsTransferPrintV1,.ops-transfer-detail-btn-v1{display:none!important}
+ .ops-transfer-history-body-v1{display:block!important}
+ .ops-transfer-history-list-v1{display:none!important}
+ .ops-transfer-history-details-v1{border:0!important}
+}
+ /* ================= END OPS360-TRANSFER-HISTORY-V1 ================= */
+
+/* OPS360-GROUPED-NAV-V1 */
+#nav.ops-grouped-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 10px;
+}
+
+#nav .ops-nav-group {
+  width: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(255,255,255,.045);
+}
+
+#nav .ops-nav-group > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 11px;
+  font-weight: 700;
+  font-size: 13px;
+  color: inherit;
+  user-select: none;
+}
+
+#nav .ops-nav-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+#nav .ops-nav-group > summary::after {
+  content: "＋";
+  float: left;
+  opacity: .7;
+}
+
+#nav .ops-nav-group[open] > summary::after {
+  content: "−";
+}
+
+#nav .ops-nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 7px 8px;
+}
+
+#nav .ops-nav-items button {
+  width: 100%;
+  text-align: right;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 10px;
+  font-size: 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#nav .ops-nav-items button:hover:not(:disabled) {
+  background: rgba(255,255,255,.10);
+}
+
+#nav .ops-nav-items button.active {
+  background: rgba(255,255,255,.15);
+  font-weight: 700;
+}
+
+#nav .ops-nav-items button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* OPS360 GLOBAL FONT - IBM PLEX SANS ARABIC */
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    src: url('fonts/IBMPlexSansArabic-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    src: url('fonts/IBMPlexSansArabic-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    src: url('fonts/IBMPlexSansArabic-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+}
+
+html, body, body *,
+button, input, select, textarea,
+table, th, td, option,
+.modal, .modal *,
+#content, #content *,
+nav, nav *,
+header, header * {
+    font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif !important;
+}
+
+button, input, select, textarea {
+    font-size: inherit;
+}
+
+
+/* ================= OPS360-PREMIUM-SIDEBAR-V1 ================= */
+
+#app .sidebar {
+    background: linear-gradient(165deg, #10233f 0%, #142f52 55%, #0c2039 100%) !important;
+    border-left: 1px solid rgba(255,255,255,.08);
+    padding: 20px 13px !important;
+    gap: 12px !important;
+}
+
+#app .sidebar .brand {
+    color: #ffffff;
+    font-size: 29px;
+    letter-spacing: .5px;
+    padding: 7px 12px 18px !important;
+}
+
+#app .sidebar .brand small {
+    color: #91abc9;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#app .sidebar .company-box {
+    background: linear-gradient(135deg, #203f65, #1a3455) !important;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 14px !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    padding: 14px !important;
+}
+
+#app #nav.ops-grouped-nav {
+    gap: 9px !important;
+    padding: 8px 3px 14px !important;
+    scrollbar-width: thin;
+    scrollbar-color: #47617e transparent;
+}
+
+#nav .ops-nav-group {
+    --group-color: #58a6ff;
+    --group-rgb: 58, 139, 230;
+    background: rgba(255,255,255,.045) !important;
+    border: 1px solid rgba(255,255,255,.065);
+    border-radius: 12px !important;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+#nav .ops-nav-group:nth-of-type(1) {
+    --group-color: #58a6ff;
+    --group-rgb: 58, 139, 230;
+}
+
+#nav .ops-nav-group:nth-of-type(2) {
+    --group-color: #35c2c1;
+    --group-rgb: 35, 174, 174;
+}
+
+#nav .ops-nav-group:nth-of-type(3) {
+    --group-color: #58c994;
+    --group-rgb: 55, 177, 119;
+}
+
+#nav .ops-nav-group:nth-of-type(4) {
+    --group-color: #b49aff;
+    --group-rgb: 139, 106, 225;
+}
+
+#nav .ops-nav-group:nth-of-type(5) {
+    --group-color: #edbd65;
+    --group-rgb: 211, 157, 65;
+}
+
+#nav .ops-nav-group[open] {
+    background: rgba(255,255,255,.075) !important;
+    border-color: rgba(var(--group-rgb), .38);
+}
+
+#nav .ops-nav-group > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 12px !important;
+    color: #e8f0fa !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    transition: background .2s ease, color .2s ease;
+}
+
+#nav .ops-nav-group > summary::before {
+    content: "";
+    display: inline-block;
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--group-color);
+    box-shadow: 0 0 10px rgba(var(--group-rgb), .45);
+}
+
+#nav .ops-nav-group > summary::after {
+    float: none !important;
+    margin-right: auto;
+    color: var(--group-color);
+    font-size: 15px;
+    opacity: 1;
+}
+
+#nav .ops-nav-group[open] > summary {
+    color: var(--group-color) !important;
+    background: rgba(var(--group-rgb), .09);
+}
+
+#nav .ops-nav-items {
+    gap: 4px !important;
+    padding: 7px 8px 10px !important;
+}
+
+#nav .ops-nav-items button {
+    min-height: 36px !important;
+    padding: 8px 11px !important;
+    margin: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    color: #c5d3e5 !important;
+    font-size: 12px !important;
+    text-align: right;
+    transition: all .18s ease;
+}
+
+#nav .ops-nav-items button:hover:not(:disabled) {
+    background: rgba(var(--group-rgb), .13) !important;
+    border-color: rgba(var(--group-rgb), .20) !important;
+    color: #ffffff !important;
+    padding-right: 15px !important;
+}
+
+#nav .ops-nav-items button.active {
+    background: rgba(var(--group-rgb), .23) !important;
+    border-color: rgba(var(--group-rgb), .35) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: inset -3px 0 0 var(--group-color);
+}
+
+#nav .ops-nav-items button:disabled {
+    opacity: .4;
+}
+
+#app .sidebar .logout {
+    min-height: 40px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a83e50, #853044) !important;
+    color: #fff;
+    font-weight: 600;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+#app .sidebar .logout:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+/* ================= END OPS360-PREMIUM-SIDEBAR-V1 ================= */
+
+/* ================= OPS360-PREMIUM-BUTTONS-V1 ================= */
+
+:root {
+    --ops-btn-primary: #173653;
+    --ops-btn-primary-hover: #214b68;
+    --ops-btn-teal: #087f83;
+    --ops-btn-teal-hover: #079397;
+    --ops-btn-danger: #a83f4d;
+    --ops-btn-danger-hover: #8e3040;
+    --ops-btn-light: #eaf1f5;
+    --ops-btn-light-text: #24445b;
+}
+
+/* الأزرار الأساسية داخل مساحة العمل */
+#app #content button:not(:disabled):not(.active):not(.danger):not(.secondary):not(.logout):not([data-obtab]):not(.ops-financial-shortcuts button) {
+    background: linear-gradient(135deg, #173653 0%, #20516b 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 9px;
+    font-weight: 600;
+    letter-spacing: .05px;
+    box-shadow: 0 2px 5px rgba(23,54,83,.13);
+    transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+#app #content button:not(:disabled):not(.active):not(.danger):not(.secondary):not(.logout):not([data-obtab]):not(.ops-financial-shortcuts button):hover {
+    background: linear-gradient(135deg, #214b68 0%, #087f83 100%);
+    box-shadow: 0 4px 11px rgba(8,127,131,.20);
+    transform: translateY(-1px);
+    filter: none;
+}
+
+/* أزرار الحفظ والإضافة والاعتماد */
+#app #content button.ops-primary,
+#app #content button.primary-btn,
+#app #content button.ops-emp-primary,
+#app #content button.ob-btn.primary,
+#app #content button#opSaveDoc,
+#app #content button#opSaveVoucher,
+#app #content button#opsManualSaveV3,
+#app #content button#opsTransferSaveV2 {
+    background: linear-gradient(135deg, #087f83, #086c78) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    box-shadow: 0 3px 8px rgba(8,127,131,.17);
+}
+
+#app #content button.ops-primary:hover,
+#app #content button.primary-btn:hover,
+#app #content button.ops-emp-primary:hover,
+#app #content button.ob-btn.primary:hover {
+    background: linear-gradient(135deg, #079397, #087f83) !important;
+    box-shadow: 0 5px 13px rgba(8,127,131,.23);
+}
+
+/* الأزرار الثانوية */
+#app #content button.secondary,
+#app #content button.ob-btn:not(.primary):not(.danger),
+#app #content button.ops-financial-shortcuts button {
+    background: #eaf1f5 !important;
+    color: #24445b !important;
+    border: 1px solid #d6e2e9 !important;
+    box-shadow: none !important;
+}
+
+#app #content button.secondary:hover,
+#app #content button.ob-btn:not(.primary):not(.danger):hover {
+    background: #dce9ee !important;
+    color: #173653 !important;
+}
+
+/* أزرار الحذف */
+#app #content button.danger,
+#app #content button[data-obdelparty],
+#app #content button[data-obdelstock],
+#app #content button[data-delete],
+#app #content button.delete-btn {
+    background: linear-gradient(135deg, #a83f4d, #893443) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,.10) !important;
+    box-shadow: 0 2px 6px rgba(168,63,77,.15);
+}
+
+#app #content button.danger:hover,
+#app #content button[data-obdelparty]:hover,
+#app #content button[data-obdelstock]:hover,
+#app #content button[data-delete]:hover,
+#app #content button.delete-btn:hover {
+    background: linear-gradient(135deg, #bd4b59, #963746) !important;
+}
+
+/* أزرار عرض التفاصيل والإجراءات الصغيرة */
+#app #content td button {
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-weight: 600;
+}
+
+/* حالات التعطيل */
+#app #content button:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* التركيز بلوحة المفاتيح */
+#app #content button:focus-visible {
+    outline: 3px solid rgba(8,127,131,.28);
+    outline-offset: 2px;
+}
+
+/* المحافظة على ألوان القائمة الجانبية */
+#app .sidebar button,
+#nav button {
+    box-shadow: none;
+    transform: none;
+}
+
+/* ================= END OPS360-PREMIUM-BUTTONS-V1 ================= */
+
+/* OPS360-READABILITY-UPGRADE-V1 */ #app #content table:not(.ops-table) th,#app #content table:not(.ops-table) td{padding:8px 9px!important;font-size:11.5px!important;line-height:1.5!important} #app #content table:not(.ops-table) thead th{background:#edf3f8!important;color:#173653!important;font-weight:700!important;border-bottom:2px solid #d6e2eb!important} #app #content table:not(.ops-table) tbody tr:nth-child(even){background:#f8fafc} #app #content table:not(.ops-table) tbody tr:hover{background:#edf5f8} #app #content input:not([type=checkbox]):not([type=radio]),#app #content select,#app #content textarea{font-size:12.5px;border-color:#d5e0e9;border-radius:8px;transition:border-color .18s ease,box-shadow .18s ease} #app #content input:not([type=checkbox]):not([type=radio]),#app #content select{min-height:35px} #app #content input:focus,#app #content select:focus,#app #content textarea:focus{border-color:#087f83!important;box-shadow:0 0 0 3px rgba(8,127,131,.10);outline:none} #app #content .panel,#app #content .ops-card{border:1px solid #e7edf2;box-shadow:0 3px 12px rgba(24,56,82,.055)} #app #content .page-head h2{color:#173653;font-weight:700} #app #content .muted{color:#687b8e} /* END OPS360-READABILITY-UPGRADE-V1 */
+
+
+/* OPS360-UNIFIED-SCREENS-V1 */
+#app #content .page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 12px;border-bottom:1px solid #e5edf3;margin-bottom:14px!important}
+#app #content .page-head h2{font-size:21px!important;font-weight:700;color:#173653;letter-spacing:-.3px}
+#app #content .cards>.stat{position:relative;overflow:hidden;min-height:92px;padding:15px!important;border:1px solid #e3ebf2;border-radius:13px!important;background:linear-gradient(145deg,#fff,#f8fbfd);box-shadow:0 4px 14px rgba(25,55,80,.06);transition:transform .18s ease,box-shadow .18s ease}
+#app #content .cards>.stat:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(25,55,80,.10)}
+#app #content .cards>.stat small{font-size:11.5px!important;font-weight:600;color:#718397}
+#app #content .cards>.stat strong{font-size:20px!important;font-weight:700;color:#173b64;margin-top:9px!important;line-height:1.4}
+#app #content .panel>h3{font-size:15px;font-weight:700;color:#173b64;padding-bottom:9px;border-bottom:1px solid #edf1f5;margin-bottom:12px}
+/* END OPS360-UNIFIED-SCREENS-V1 */
+
+
+/* OPS360-RESPONSIVE-POLISH-V1 */
+@media(min-width:1100px){#app #content .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important}}
+@media(min-width:751px) and (max-width:1099px){#app #content .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#app #content .page-head{flex-wrap:wrap}}
+@media(max-width:750px){#app #content{padding:12px!important}#app #content .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#app #content .page-head{flex-wrap:wrap;align-items:flex-start;gap:8px}#app #content .page-head h2{font-size:18px!important}#app #content .toolbar{flex-wrap:wrap}#app #content .toolbar input{max-width:100%;width:100%}#app #content .panel{max-width:100%;overflow-x:auto}#app #content table{min-width:600px}#app #content .cards>.stat{min-width:0;padding:10px!important}#app #content .cards>.stat strong{font-size:17px!important;overflow-wrap:anywhere}}
+/* END OPS360-RESPONSIVE-POLISH-V1 */
+
+/* OPS360-DESIGN-CREDIT-V1 */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap');
+
+.ops-credit{
+  font-family:'Montserrat',sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-align:center;
+  direction:ltr;
+}
+.ops-credit span{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  opacity:.65;
+}
+.ops-credit strong{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1.3px;
+}
+.ops-credit-login{
+  margin:22px auto 4px;
+  padding-top:16px;
+  border-top:1px solid #e8edf4;
+  color:#263b59;
+}
+.ops-credit-sidebar{
+  padding:12px 6px;
+  color:inherit;
+  opacity:.85;
+}

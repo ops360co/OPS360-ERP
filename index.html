@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPS 360 ERP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login">
+  <div class="login-card">
+    <div class="logo">OPS <b>360</b></div>
+    <h2>مرحباً بك في OPS 360</h2>
+    <p>نظام إدارة موارد المؤسسات</p>
+    <input id="companyName" type="text" list="companyOptions" placeholder="اختر أو اكتب اسم الشركة" autocomplete="organization"><datalist id="companyOptions"></datalist>
+    <input id="password" type="password" placeholder="كلمة المرور">
+    <button type="button" id="loginBtn">تسجيل الدخول</button>
+    <button type="button" id="signupBtn" class="secondary">إنشاء حساب جديد</button>
+    <div id="loginMsg"><div class="ops-credit ops-credit-login">
+  <span>Designed by</span>
+  <strong>Mohamed Hamdi</strong>
+</div></div>
+  </div>
+</div>
+
+<div id="app" class="layout hidden">
+  <aside class="sidebar">
+    <div class="brand">OPS <b>360</b><small>BUSINESS MANAGEMENT</small></div>
+    <div class="company-box">
+  <label>اختيار حساب الشركة</label>
+  <select id="companyAccountSelect">
+    <option value="">اختر الشركة</option>
+  </select>
+  
+</div>
+    <div class="nav-title">القائمة الرئيسية</div>
+        <nav id="nav" class="ops-grouped-nav">
+
+  <details class="ops-nav-group" name="ops-nav-accordion" open>
+    <summary>الرئيسية</summary>
+    <div class="ops-nav-items" data-menu-group="home">
+      <button data-tab="dashboard" class="active">الرئيسية</button>
+    </div>
+  </details>
+
+  <details class="ops-nav-group" name="ops-nav-accordion">
+    <summary>إدارة العمليات</summary>
+    <div class="ops-nav-items" data-menu-group="inventory">
+      <button data-tab="items">الأصناف</button>
+      <button data-tab="warehouses">المخازن</button>
+      <button data-tab="parties">العملاء والموردون</button>
+      <button data-tab="stock_movements">حركة المخزون</button>
+      <button type="button" data-ob-entry="1">الأرصدة الافتتاحية</button>
+      <button data-tab="documents">الفواتير والمستندات</button>
+    </div>
+  </details>
+
+  <details class="ops-nav-group" name="ops-nav-accordion">
+    <summary>الإدارة المالية</summary>
+    <div class="ops-nav-items" data-menu-group="journal">
+      <button data-tab="vouchers">سندات القبض والصرف</button>
+      <button data-tab="cashbox">الخزينة الرئيسية</button>
+      <button data-tab="accounts">شجرة الحسابات</button>
+      <button data-tab="journal_entries">قيود اليومية</button>
+      <button data-tab="general_ledger">أستاذ الحسابات</button>
+      <button data-tab="income_statement">قائمة الدخل</button>
+      <button data-tab="balance_sheet">المركز المالي</button>
+    </div>
+  </details>
+
+  <details class="ops-nav-group" name="ops-nav-accordion">
+    <summary>التقارير</summary>
+    <div class="ops-nav-items" data-menu-group="reports">
+      <button data-tab="trial_balance">ميزان المراجعة</button>
+      <button data-tab="party_statements">كشوف العملاء والموردين</button>
+    </div>
+  </details>
+
+  <details class="ops-nav-group" name="ops-nav-accordion">
+    <summary>إدارة النظام</summary>
+    <div class="ops-nav-items" data-menu-group="companies">
+      <button data-tab="companies">إدارة الشركات</button>
+      <button type="button" data-employee-entry="1">الموظفون</button>
+      <button type="button" data-backup-center="1">النسخ الاحتياطي</button>
+    </div>
+  </details>
+
+</nav>
+    <button id="logoutBtn" class="logout">تسجيل الخروج</button>
+<div class="ops-credit ops-credit-sidebar">
+  <span>Designed by</span>
+  <strong>Mohamed Hamdi</strong>
+</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div><strong id="pageTitle">الرئيسية</strong><small>إدارة أعمالك من مكان واحد</small></div>
+      <div class="user"><span id="userEmail"></span><span class="avatar">OPS</span></div>
+    </header>
+    <section id="content"></section>
+  </main>
+</div>
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="modalTitle">إضافة</h3>
+    <div id="modalFields"></div>
+    <div class="actions">
+      <button id="saveBtn">حفظ</button>
+      <button id="cancelBtn" class="secondary">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<div id="companyPasswordModal" style="display:none;position:fixed;inset:0;background:#0009;z-index:99999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:white;padding:25px;border-radius:14px;width:100%;max-width:380px;box-shadow:0 10px 40px #0003">
+    <h3>تسجيل الدخول إلى الشركة</h3>
+    <p>الشركة: <strong id="selectedCompanyName"></strong></p>
+    <input id="companyPassword" type="password" placeholder="كلمة مرور الشركة" autocomplete="current-password" style="width:100%;box-sizing:border-box;margin:12px 0;padding:12px">
+    <div style="display:flex;gap:10px">
+      <button id="confirmCompanyPassword" style="flex:1">دخول</button>
+      <button id="cancelCompanyPassword" class="secondary" style="flex:1">إلغاء</button>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script src="./node_modules/xlsx/dist/xlsx.full.min.js"></script>
+<script src="./opening-balances.js"></script>
+<script src="./employees.js"></script>
+<script src="stock-transfers.js"></script>
+<script src="stock-balances.js"></script>
+<script src="stock-count.js"></script>
+<script src="stock-movements-report.js"></script>
+<script src="inventory-valuation.js"></script>
+<script src="stock-audit-report.js"></script>
+<script src="fixed-assets.js"></script>
+<script src="fixed-asset-disposals.js"></script>
+<script src="cost-centers.js"></script>
+<script src="cost-center-reports.js"></script>
+<script src="cost-center-journals.js"></script>
+<script src="cost-center-ledger.js"></script>
+<script src="cost-center-comparison.js"></script>
+<script src="cost-center-budgets.js"></script>
+<script src="cash-flow.js"></script>
+<script src="party-aging.js"></script>
+<script src="collections-dashboard.js"></script>
+<script src="cashbox-ledger.js"></script>
+<script src="profit-loss-comparison.js"></script>
+<script src="expense-analysis.js"></script>
+<script src="customer-sales-analysis.js"></script>
+<script src="item-sales-analysis.js"></script>
+<script src="item-profitability.js"></script>
+<script src="slow-moving-items.js"></script>
+<script src="inventory-aging.js"></script>
+<script src="inventory-movements-ledger.js"></script>
+<script src="inventory-balance-report.js"></script>
+<script src="inventory-valuation-report.js"></script>
+<script src="item-profitability-report.js"></script>
+<script src="slow-moving-report.js"></script>
+<script src="financial-periods.js"></script>
+<script src="post-closing-trial-balance.js"></script>
+<script src="closing-reports.js"></script>
+<script src="cash-flow-statement.js"></script>
+<script src="print-export.js"></script>
+<script src="backup-center.js"></script>
+<script src="menu-organizer.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+

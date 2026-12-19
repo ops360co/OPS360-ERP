@@ -1,0 +1,27 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+*.bak
+*.backup
+*.json.bak
+D:\OPS360-ERP-New-Backups/
+dist/
+release/
+out/
+.DS_Store
+Thumbs.db
+
+# OPS360 local backups
+*.bak*
+*.backup*
+*.before-*
+*.backup-*
+*.bak-*
+app.js.*
+index.html.*
+style.css.*
+
+# Local Supabase configuration
+supabase/.temp/
+**/.npmrc

@@ -1,0 +1,19 @@
+{
+  "name": "ops360-erp",
+  "version": "1.0.0",
+  "description": "OPS 360 ERP",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true
+  }
+}
