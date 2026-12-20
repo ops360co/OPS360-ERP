@@ -2,6 +2,7 @@ const { app, BrowserWindow } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const { execFileSync } = require("child_process");
+const { autoUpdater } = require("electron-updater");
 
 const BACKUP_URL =
   "https://vaggfdjaawhlckasekct.supabase.co/functions/v1/ops360-full-backup";
@@ -188,6 +189,22 @@ async function createFullBackup() {
 
 app.whenReady().then(() => {
   createWindow();
+
+  if (app.isPackaged) {
+    autoUpdater.autoDownload = true;
+    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.logger = console;
+
+    autoUpdater.on("error", error => {
+      console.error("??? ?? ???????:", error.message);
+    });
+
+    setTimeout(() => {
+      autoUpdater.checkForUpdatesAndNotify().catch(error => {
+        console.error("???? ??? ?????????:", error.message);
+      });
+    }, 10000);
+  }
 
   createFullBackup();
   setInterval(createFullBackup, BACKUP_INTERVAL);
